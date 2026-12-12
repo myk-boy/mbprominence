@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumb Club — Bread that bites back (concept)</title>
+<meta name="description" content="Concept project: Crumb Club, a fictional London microbakery subscription built for portfolio demonstration.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FFD23F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF4E0; --ink:#111; --yellow:#FFD23F; --pink:#FF6B9D; --lime:#B8F34A; --blue:#74B3FF; --white:#fff;
+  --b:3px solid var(--ink);
+  --sh:6px 6px 0 var(--ink);
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45;font-weight:500;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Buttons */
+.btn{display:inline-block;font:700 17px var(--sans);text-transform:uppercase;letter-spacing:-.01em;text-decoration:none;color:var(--ink);background:var(--pink);border:var(--b);box-shadow:var(--sh);padding:15px 26px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn.y{background:var(--yellow)} .btn.w{background:var(--white)} .btn.l{background:var(--lime)}
+.btn.sm{padding:10px 16px;font-size:15px;box-shadow:4px 4px 0 var(--ink)}
+
+/* Notice + header */
+.notice{background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:12.5px;padding:9px 0}
+.notice .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+header{position:sticky;top:0;z-index:30;background:var(--cream);border-bottom:var(--b)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px;letter-spacing:-.04em;text-decoration:none;text-transform:uppercase}
+.logo i{width:34px;height:34px;background:var(--yellow);border:var(--b);border-radius:50%;box-shadow:3px 3px 0 var(--ink);display:block}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:block;text-decoration:none;font-weight:700;text-transform:uppercase;font-size:15px;padding:8px 14px;border:3px solid transparent}
+nav a:hover{border-color:var(--ink);background:var(--lime)}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{background:var(--yellow);border-bottom:var(--b);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,88px)}
+.hero h1{font-size:clamp(52px,9.4vw,140px)}
+.hero h1 mark{background:var(--pink);color:var(--ink);padding:0 .08em;border:var(--b);display:inline-block;transform:rotate(-2deg);box-shadow:var(--sh)}
+.hero p.lead{font-size:clamp(18px,1.7vw,23px);max-width:34ch;margin:28px 0 32px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.art .disc{position:absolute;inset:6%;background:var(--blue);border:var(--b);border-radius:50%;box-shadow:10px 10px 0 var(--ink)}
+.art svg.loaf{position:absolute;inset:14% 6% 10%;width:88%;height:auto;animation:float 4s ease-in-out infinite}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;border:var(--b);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-transform:uppercase;line-height:1}
+.st1{right:-2%;top:2%;width:132px;height:132px;border-radius:50%;background:var(--lime);transform:rotate(12deg);font-size:19px;animation:spin 14s linear infinite}
+.st2{left:-2%;bottom:6%;padding:12px 16px;background:var(--white);transform:rotate(-6deg);font-size:15px}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes spin{to{transform:rotate(372deg)}}
+
+/* Marquee */
+.marquee{background:var(--ink);color:var(--yellow);border-bottom:var(--b);overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;padding:14px 0;font-weight:700;font-size:22px;text-transform:uppercase;animation:slide 26s linear infinite}
+.marquee span{margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Sections */
+section.s{padding:clamp(56px,8vw,104px) 0;border-bottom:var(--b)}
+.s-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.s-head h2{font-size:clamp(40px,6.4vw,92px);max-width:12ch}
+.s-head p{max-width:34ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--white);border:var(--b);box-shadow:var(--sh);padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card h3{font-size:30px}
+.num{width:52px;height:52px;display:grid;place-items:center;border:var(--b);border-radius:50%;font-weight:700;font-size:24px;background:var(--yellow)}
+.steps .card:nth-child(2) .num{background:var(--pink)} .steps .card:nth-child(3) .num{background:var(--lime)}
+
+/* Boxes */
+.boxes{background:var(--pink)}
+.tog{display:inline-flex;border:var(--b);box-shadow:4px 4px 0 var(--ink);background:var(--white);margin-bottom:32px}
+.tog button{font:700 15px var(--sans);text-transform:uppercase;padding:11px 20px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.tog button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.box .pic{height:160px;border:var(--b);display:grid;place-items:center;background:var(--yellow)}
+.box:nth-child(2) .pic{background:var(--lime)} .box:nth-child(3) .pic{background:var(--blue)}
+.box .pic svg{height:120px;width:auto}
+.price{font-size:54px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.price small{font-size:16px;font-family:var(--mono);font-weight:400;letter-spacing:0}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.box li::before{content:"✱ ";font-weight:700}
+.box .btn{margin-top:auto;text-align:center}
+.pop{position:absolute;top:-18px;right:16px;background:var(--ink);color:var(--yellow);font-family:var(--mono);font-size:12px;padding:6px 10px;text-transform:uppercase;transform:rotate(3deg)}
+.box{position:relative}
+
+/* Notes */
+.notes .card{background:var(--cream)}
+.notes .card:nth-child(1){transform:rotate(-1.5deg);background:var(--yellow)}
+.notes .card:nth-child(2){transform:rotate(1deg);background:var(--lime)}
+.notes .card:nth-child(3){transform:rotate(-.6deg);background:var(--blue)}
+.notes .card:hover{transform:rotate(0) translate(-3px,-3px)}
+.notes q{font-size:24px;line-height:1.2;font-weight:700;quotes:"“" "”"}
+
+/* FAQ */
+details{background:var(--white);border:var(--b);box-shadow:4px 4px 0 var(--ink);margin-bottom:18px}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:21px;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:30px;line-height:.8}
+details[open] summary{background:var(--yellow);border-bottom:var(--b)}
+details[open] summary::after{content:"−"}
+details p{padding:20px 24px;max-width:62ch}
+.faq{max-width:900px}
+
+/* Signup */
+.join{background:var(--lime);border-bottom:0}
+.join .wrap{display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,5vw,72px);align-items:start}
+.join h2{font-size:clamp(44px,7vw,104px);margin-bottom:20px}
+form{background:var(--white);border:var(--b);box-shadow:var(--sh);padding:28px;display:grid;gap:18px}
+label{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+input,select{width:100%;font:500 18px var(--sans);padding:13px 14px;border:var(--b);background:var(--cream);color:var(--ink);border-radius:0}
+input:focus,select:focus{background:var(--yellow);outline:0;box-shadow:4px 4px 0 var(--ink)}
+.bad input,.bad select{background:#FFD6DD;border-color:#C2002F}
+.err{display:none;font-size:14px;color:#C2002F;margin-top:6px;font-weight:700}
+.bad .err{display:block}
+#status{font-weight:700;min-height:1.4em}
+#status.ok{background:var(--yellow);border:var(--b);padding:10px 14px}
+
+footer{background:var(--ink);color:var(--cream);padding:36px 0 44px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;font-family:var(--mono);font-size:13px}
+footer a{color:var(--yellow)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:960px){
+  .hero .wrap,.join .wrap{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .art{max-width:380px}
+  .menu-btn{display:inline-block}
+  .head-cta{display:none}
+  nav{position:absolute;left:0;right:0;top:74px;background:var(--cream);border-bottom:var(--b);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:12px var(--pad) 18px}
+  nav a{font-size:22px;padding:14px 4px}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="wrap">
+    <span>Concept project — Crumb Club is a fictional bakery subscription built for portfolio demonstration.</span>
+    <a href="index.html">← Back to portfolio</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Crumb Club</a>
+    <nav id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#boxes">Boxes</a></li>
+        <li><a href="#love">Love notes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn y sm head-cta" href="#join">Join the club</a>
+    <button class="btn w sm menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="mono" style="margin-bottom:18px">Microbakery · East London · Since 2024*</p>
+      <h1>Bread that <mark>bites</mark> back.</h1>
+      <p class="lead">Slow-fermented loaves, loud flavours and a box on your doorstep every Saturday morning. No gluten-free guilt trips. Just crust.</p>
+      <div class="cta-row">
+        <a class="btn" href="#boxes">Pick your box</a>
+        <a class="btn w" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="disc"></div>
+      <svg class="loaf" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="205" cy="270" rx="150" ry="14" fill="#111"/>
+        <path d="M40 160c0-70 70-120 160-120s160 50 160 120c0 55-30 100-60 100H100c-35 0-60-45-60-100z" fill="#E59A3F" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M95 110c20 18 38 38 52 66M175 82c22 22 40 52 50 90M255 100c18 16 34 40 44 70" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+        <path d="M95 110c14 10 28 24 40 42M175 82c16 16 30 36 40 62M255 100c14 12 26 28 36 48" fill="none" stroke="#FFE7B5" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+        <circle cx="120" cy="215" r="5" fill="#111"/><circle cx="210" cy="225" r="5" fill="#111"/><circle cx="290" cy="212" r="5" fill="#111"/>
+      </svg>
+      <div class="sticker st1">Baked<br>fresh<br>Fri–Sun</div>
+      <div class="sticker st2">100% crust<br>energy</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Sourdough</span>✱<span>Cinnamon knots</span>✱<span>Cheese &amp; chilli</span>✱<span>Seeded rye</span>✱<span>Focaccia</span>✱<span>Pain au choc</span>✱
+  <span>Sourdough</span>✱<span>Cinnamon knots</span>✱<span>Cheese &amp; chilli</span>✱<span>Seeded rye</span>✱<span>Focaccia</span>✱<span>Pain au choc</span>✱
+</div></div>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Three steps. Zero faff.</h2>
+      <p>Pick it, forget it, eat it. Skip or pause any week with one tap.</p>
+    </div>
+    <div class="grid3 steps">
+      <article class="card"><span class="num">1</span><h3>Pick a box</h3><p>Snack, Family or Party. Choose collect or delivery. That’s the hard bit done.</p></article>
+      <article class="card"><span class="num">2</span><h3>We bake</h3><p>Dough rests for 36 hours, then hits a 250° oven at dawn. Yes, we’re a bit dramatic about it.</p></article>
+      <article class="card"><span class="num">3</span><h3>You tear in</h3><p>Warm-ish, crackly, on your doorstep by 10am. Butter is your responsibility.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="s boxes" id="boxes">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Choose your chaos.</h2>
+      <p>Prices per week. Cancel whenever, no questions, no guilt.</p>
+    </div>
+    <div class="tog" role="group" aria-label="Fulfilment">
+      <button type="button" data-fee="0" aria-pressed="true">Collect</button>
+      <button type="button" data-fee="3" aria-pressed="false">Deliver +£3</button>
+    </div>
+    <div class="grid3">
+      <article class="card box">
+        <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="42" fill="#E59A3F" stroke="#111" stroke-width="6"/><path d="M34 48c14 8 38 8 52 0M30 66c18 10 42 10 60 0" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <h3>Snack</h3>
+        <p class="price"><span data-base="14">£14</span><small> /wk</small></p>
+        <ul><li>1 sourdough loaf</li><li>2 cinnamon knots</li><li>Feeds 1–2 hungry people</li></ul>
+        <a class="btn l" href="#join" data-plan="Snack">Start snacking</a>
+      </article>
+      <article class="card box">
+        <span class="pop">Most loved</span>
+        <div class="pic"><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M12 70c0-28 26-46 58-46s58 18 58 46c0 22-12 36-24 36H36c-14 0-24-14-24-36z" fill="#E59A3F" stroke="#111" stroke-width="6"/><path d="M40 48c8 8 14 18 18 30M72 40c8 10 14 22 16 36M100 48c6 6 12 14 14 26" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <h3>Family</h3>
+        <p class="price"><span data-base="26">£26</span><small> /wk</small></p>
+        <ul><li>2 loaves (your pick)</li><li>4 pastries</li><li>1 focaccia slab</li><li>Feeds 3–5, or 1 determined person</li></ul>
+        <a class="btn" href="#join" data-plan="Family">Feed the fam</a>
+      </article>
+      <article class="card box">
+        <div class="pic"><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M20 94l50-70 50 70z" fill="#FFD23F" stroke="#111" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="74" r="7" fill="#111"/><circle cx="82" cy="84" r="6" fill="#111"/><circle cx="72" cy="52" r="5" fill="#111"/></svg></div>
+        <h3>Party</h3>
+        <p class="price"><span data-base="48">£48</span><small> /wk</small></p>
+        <ul><li>4 loaves + 2 focaccia</li><li>8 pastries</li><li>House butter &amp; jam</li><li>Feeds 8+, plus uninvited guests</li></ul>
+        <a class="btn y" href="#join" data-plan="Party">Throw the party</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s notes" id="love">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Love notes from the crumb zone.</h2>
+      <p>All fictional. All delicious.</p>
+    </div>
+    <div class="grid3">
+      <article class="card"><q>I cancelled my other bakery subscription out of loyalty to the crust.</q><p class="mono">— Dani, Hackney</p></article>
+      <article class="card"><q>My toddler now says “focaccia” before “mama”. No regrets.</q><p class="mono">— Priya, Walthamstow</p></article>
+      <article class="card"><q>The cheese &amp; chilli loaf lasted 11 minutes. I timed it.</q><p class="mono">— Tom, Bow</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="s-head"><h2>Questions, answered.</h2></div>
+    <div class="faq">
+      <details open><summary>Can I skip a week?</summary><p>Yes. Tap “skip” up to Wednesday midnight and you’re not charged. Pause as long as you like.</p></details>
+      <details><summary>What if I’m allergic to something?</summary><p>Every box lists its allergens, and we bake in a kitchen that handles gluten, nuts, dairy and sesame. Tell us your needs at sign-up and we’ll be honest about what we can and can’t do safely.</p></details>
+      <details><summary>Where do you deliver?</summary><p>East and north-east London postcodes for now. Collection is from the bakery hatch, Saturday 8–11am.</p></details>
+      <details><summary>Is this a real bakery?</summary><p>Nope. Crumb Club is a concept project made for a design portfolio, so nothing here can actually be ordered.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s join" id="join">
+  <div class="wrap">
+    <div>
+      <p class="mono" style="margin-bottom:16px">Limited to 200 members*</p>
+      <h2>Join the club.</h2>
+      <p style="max-width:34ch">Tell us who you are and which box you fancy. First loaf lands this Saturday.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" required><p class="err">We need a name to shout at the door.</p></div>
+      <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><p class="err">That email looks a bit crumbly. Try again.</p></div>
+      <div class="f"><label for="plan">Box</label>
+        <select id="plan"><option>Snack — £14</option><option>Family — £26</option><option>Party — £48</option></select></div>
+      <button class="btn" type="submit">Get my first loaf</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Crumb Club (fictional). Concept project for portfolio demonstration. *Fake numbers, real vibes.</span>
+    <a href="index.html">Back to portfolio</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';
+  });
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.textContent='Menu';}});
+
+  // Collect / Deliver toggle updates prices
+  var tbtns=document.querySelectorAll('.tog button'),prices=document.querySelectorAll('[data-base]'),sel=document.getElementById('plan');
+  var base=[14,26,48];
+  function setFee(fee){
+    prices.forEach(function(p){p.textContent='£'+(+p.dataset.base+fee);});
+    var names=['Snack','Family','Party'];
+    [].forEach.call(sel.options,function(o,i){o.textContent=names[i]+' — £'+(base[i]+fee);});
+  }
+  tbtns.forEach(function(b){b.addEventListener('click',function(){
+    tbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    setFee(+b.dataset.fee);
+  });});
+  // Box button preselects plan
+  document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+    var i=['Snack','Family','Party'].indexOf(a.dataset.plan);if(i>-1)sel.selectedIndex=i;
+  });});
+
+  // Demo form
+  var form=document.getElementById('form'),status=document.getElementById('status');
+  function ok(i){
+    var v=i.value.trim(),good=v.length>0;
+    if(i.type==='email')good=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    i.closest('.f').classList.toggle('bad',!good);return good;
+  }
+  form.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){if(i.closest('.f').classList.contains('bad'))ok(i);});});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();status.className='';
+    var bad=[].filter.call(form.querySelectorAll('input'),function(i){return !ok(i);});
+    if(bad.length){status.textContent='Fix the red bits and try again.';bad[0].focus();return;}
+    status.textContent='Proofing…';
+    setTimeout(function(){
+      status.className='ok';
+      status.textContent='Demo only: nothing was sent and no bread is coming. Crumb Club is a concept.';
+      form.reset();
+    },700);
+  });
+})();
+</script>
+</body>
+</html>
